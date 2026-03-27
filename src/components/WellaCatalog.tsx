@@ -2,14 +2,14 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, WhatsappLogo, ArrowRight, Funnel, Play } from '@phosphor-icons/react'
+import { WhatsappLogo, ArrowRight, Funnel, Play } from '@phosphor-icons/react'
+import { whatsappHref } from '../whatsapp'
 
 const wellaProducts = [
   {
     id: 1,
     name: 'Shampoo INVIGO',
     brand: 'Wella Professionals',
-    price: 167.90,
     category: 'Cabelo',
     image: '/wella-1.webp',
     badge: 'Mais vendido',
@@ -19,7 +19,6 @@ const wellaProducts = [
     id: 2,
     name: 'Condicionador Fusion',
     brand: 'Wella Professionals',
-    price: 172.00,
     category: 'Cabelo',
     image: '/wella-2.webp',
     badge: 'Novo',
@@ -29,7 +28,6 @@ const wellaProducts = [
     id: 3,
     name: 'Máscara Fusionite',
     brand: 'Wella Professionals',
-    price: 219.00,
     category: 'Cabelo',
     image: '/wella-3.avif',
     badge: null,
@@ -39,7 +37,6 @@ const wellaProducts = [
     id: 4,
     name: 'Oil Reflections',
     brand: 'Wella Professionals',
-    price: 289.00,
     category: 'Cabelo',
     image: '/wella-4.webp',
     badge: 'Exclusivo',
@@ -49,7 +46,6 @@ const wellaProducts = [
     id: 5,
     name: 'Nutri-Enrich Serum',
     brand: 'Wella Professionals',
-    price: 198.50,
     category: 'Cabelo',
     image: '/wella-5.jpg',
     badge: null,
@@ -59,7 +55,6 @@ const wellaProducts = [
     id: 6,
     name: 'Elements Leave-in',
     brand: 'Wella Professionals',
-    price: 176.00,
     category: 'Cabelo',
     image: '/wella-6.webp',
     badge: 'Mais vendido',
@@ -68,10 +63,6 @@ const wellaProducts = [
 ]
 
 const wellaCategories = ['Todos', 'Cabelo']
-
-function formatPrice(value: number) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
 
 function ProductCard({ product, index }: { product: typeof wellaProducts[0]; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -99,7 +90,7 @@ function ProductCard({ product, index }: { product: typeof wellaProducts[0]; ind
         )}
         <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-all duration-300 flex items-end justify-center pb-5 opacity-0 group-hover:opacity-100">
           <a
-            href={`https://wa.me/5521934567890?text=Olá! Tenho interesse no produto: ${encodeURIComponent(product.name)}`}
+            href={whatsappHref(`Olá! Tenho interesse no produto: ${product.name}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-white text-zinc-900 text-xs font-semibold px-4 py-2.5 rounded-xl active:scale-[0.97] transition-transform duration-150 shadow-lg"
@@ -114,17 +105,6 @@ function ProductCard({ product, index }: { product: typeof wellaProducts[0]; ind
         <h3 className="text-zinc-900 text-sm font-medium tracking-tight leading-snug">
           {product.name}
         </h3>
-        <div className="flex items-center justify-between mt-1">
-          <span className="text-zinc-900 text-sm font-semibold tracking-tight">
-            {formatPrice(product.price)}
-          </span>
-          <button
-            className="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-900 flex items-center justify-center transition-colors duration-200 group/btn"
-            aria-label="Ver produto"
-          >
-            <ShoppingBag size={14} className="text-zinc-500 group-hover/btn:text-white transition-colors" />
-          </button>
-        </div>
       </div>
     </motion.div>
   )
@@ -172,7 +152,7 @@ export default function WellaCatalog() {
             className="hidden md:block"
           >
             <a
-              href="https://wa.me/5521934567890?text=Olá! Gostaria de ver o catálogo Wella completo."
+              href={whatsappHref('Olá! Gostaria de ver o catálogo Wella completo.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-200 text-zinc-700 text-sm font-medium hover:border-zinc-900 hover:text-zinc-900 transition-all duration-200"
@@ -236,6 +216,7 @@ export default function WellaCatalog() {
               src="/wella.mp4"
               autoPlay
               muted
+              loop
               playsInline
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -262,7 +243,7 @@ export default function WellaCatalog() {
         {/* Mobile CTA */}
         <div className="flex md:hidden justify-center mt-6">
           <a
-            href="https://wa.me/5521934567890?text=Olá! Gostaria de ver o catálogo Wella completo."
+            href={whatsappHref('Olá! Gostaria de ver o catálogo Wella completo.')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-200 text-zinc-700 text-sm font-medium"

@@ -4,9 +4,9 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const stats = [
-  { value: '10+', label: 'Anos de experiência' },
+  { value: '24', label: 'Anos de experiência' },
   { value: '2', label: 'Lojas exclusivas' },
-  { value: '100+', label: 'Marcas premium' },
+  { value: '50+', label: 'Marcas premium' },
 ]
 
 export default function About() {
@@ -72,16 +72,16 @@ export default function About() {
             </p>
 
             <h2 className="text-zinc-900 text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1] mb-7">
-              Mais de uma década
+              + De duas Décadas
               <br />
-              <span className="text-zinc-400">de beleza autêntica</span>
+              <span className="text-zinc-400">De beleza autêntica</span>
             </h2>
 
             <div className="space-y-5 text-zinc-500 text-base leading-relaxed max-w-[55ch]">
               <p>
-                Há mais de uma década, criamos experiências únicas de beleza no coração
-                do Rio de Janeiro. Nossas lojas no Leblon e Ipanema são mais que pontos
-                de venda — são santuários de bem-estar e autoestima.
+                Criamos experiências únicas de beleza no coração
+                do Rio de Janeiro. Nossas lojas no Leblon e Ipanema vão além de pontos
+                de venda — são refúgios de bem-estar e autoestima.
               </p>
               <p>
                 Acreditamos que cada mulher possui uma beleza única que merece ser

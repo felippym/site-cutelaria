@@ -1,15 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowRight, Star, WhatsappLogo, Truck, Trophy, Sparkle } from '@phosphor-icons/react'
+import { ArrowRight, Star, WhatsappLogo, HandHeart, Trophy, Sparkle } from '@phosphor-icons/react'
 
 const floatingCards = [
   {
     id: 'experience',
     icon: Trophy,
     iconColor: 'text-amber-500',
-    iconBg: 'bg-amber-50',
-    title: '18 anos',
+    title: '24 anos',
     sub: 'de experiência',
     // top-left do vídeo
     position: 'top-[6%] -left-[10%]',
@@ -19,7 +18,6 @@ const floatingCards = [
     id: 'google',
     icon: Star,
     iconColor: 'text-yellow-500',
-    iconBg: 'bg-yellow-50',
     title: '4.9 / 5',
     sub: 'Avaliação Google',
     extra: '★★★★★',
@@ -31,7 +29,6 @@ const floatingCards = [
     id: 'satisfaction',
     icon: Sparkle,
     iconColor: 'text-rose-500',
-    iconBg: 'bg-rose-50',
     title: '98,3%',
     sub: 'de satisfação',
     // meio-direita
@@ -42,7 +39,6 @@ const floatingCards = [
     id: 'whatsapp',
     icon: WhatsappLogo,
     iconColor: 'text-emerald-500',
-    iconBg: 'bg-emerald-50',
     title: 'Entrega via',
     sub: 'WhatsApp',
     // bottom-left
@@ -50,12 +46,11 @@ const floatingCards = [
     delay: 1.3,
   },
   {
-    id: 'delivery',
-    icon: Truck,
-    iconColor: 'text-sky-500',
-    iconBg: 'bg-sky-50',
-    title: 'Envio rápido',
-    sub: 'para todo o Brasil',
+    id: 'atendimento',
+    icon: HandHeart,
+    iconColor: 'text-pink-400',
+    title: 'Atendimento',
+    sub: 'personalizado',
     // bottom-right
     position: 'bottom-[12%] -right-[10%]',
     delay: 1.45,
@@ -182,7 +177,7 @@ export default function Hero() {
                   <span className="text-zinc-500 text-xs">no Google</span>
                 </div>
                 <p className="text-zinc-400 text-xs">
-                  +1.200 clientes satisfeitas
+                  +350 clientes satisfeitas
                 </p>
               </div>
             </motion.div>
@@ -249,9 +244,11 @@ export default function Hero() {
                       <span className="text-white text-sm font-semibold tracking-tight leading-none">
                         {card.title}
                       </span>
-                      <span className="text-zinc-400 text-xs mt-0.5 whitespace-nowrap leading-none">
-                        {card.sub}
-                      </span>
+                      {card.sub ? (
+                        <span className="text-zinc-400 text-xs mt-0.5 whitespace-nowrap leading-none">
+                          {card.sub}
+                        </span>
+                      ) : null}
                       {card.extra && (
                         <span className="text-yellow-400 text-[10px] mt-0.5 leading-none">
                           {card.extra}
@@ -273,14 +270,18 @@ export default function Hero() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: card.delay, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2"
+                    className="flex items-center gap-2 bg-zinc-900/80 backdrop-blur-md border border-white/10 rounded-xl px-3 py-2 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)]"
                   >
-                    <div className={`w-7 h-7 rounded-lg ${card.iconBg} flex items-center justify-center shrink-0`}>
+                    <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 backdrop-blur-sm bg-white/10 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
                       <Icon size={14} className={card.iconColor} weight="fill" />
                     </div>
                     <div>
                       <span className="text-white text-xs font-semibold">{card.title}</span>
-                      <span className="text-zinc-400 text-[10px] block leading-none">{card.sub}</span>
+                      {card.sub ? (
+                        <span className="text-zinc-400 text-[10px] block leading-none mt-0.5">
+                          {card.sub}
+                        </span>
+                      ) : null}
                     </div>
                   </motion.div>
                 )

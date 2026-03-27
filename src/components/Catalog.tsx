@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, WhatsappLogo, ArrowRight, Funnel, Play } from '@phosphor-icons/react'
+import { WhatsappLogo, ArrowRight, Funnel, Play } from '@phosphor-icons/react'
+import { whatsappHref } from '../whatsapp'
 
 // ─── Shared data ────────────────────────────────────────────────────────────
 export const categories = ['Todos', 'Cabelo', 'Skincare', 'Maquiagem', 'Perfumaria']
@@ -12,7 +13,6 @@ export const products = [
     id: 1,
     name: 'Shampoo Nutritive',
     brand: 'Keune',
-    price: 189.90,
     category: 'Cabelo',
     image: '/keune-1.webp',
     badge: 'Mais vendido',
@@ -22,7 +22,6 @@ export const products = [
     id: 2,
     name: 'Condicionador Care',
     brand: 'Keune',
-    price: 189.90,
     category: 'Cabelo',
     image: '/keune-2.webp',
     badge: 'Novo',
@@ -32,7 +31,6 @@ export const products = [
     id: 3,
     name: 'Máscara Blend',
     brand: 'Keune',
-    price: 247.00,
     category: 'Cabelo',
     image: '/keune-3.webp',
     badge: null,
@@ -42,7 +40,6 @@ export const products = [
     id: 4,
     name: 'Óleo Treatment',
     brand: 'Keune',
-    price: 319.00,
     category: 'Cabelo',
     image: '/keune-4.jpg',
     badge: 'Exclusivo',
@@ -52,7 +49,6 @@ export const products = [
     id: 5,
     name: 'Sérum Brilliance',
     brand: 'Keune',
-    price: 278.50,
     category: 'Cabelo',
     image: '/keune-5.webp',
     badge: null,
@@ -62,7 +58,6 @@ export const products = [
     id: 6,
     name: 'Leave-in Vital',
     brand: 'Keune',
-    price: 214.00,
     category: 'Cabelo',
     image: '/keune-6.webp',
     badge: 'Mais vendido',
@@ -72,7 +67,6 @@ export const products = [
     id: 7,
     name: 'Paleta de Sombras Nude',
     brand: 'Urban Decay',
-    price: 389.00,
     category: 'Maquiagem',
     image: 'https://picsum.photos/seed/product-palette/600/700',
     badge: 'Novo',
@@ -82,17 +76,12 @@ export const products = [
     id: 8,
     name: 'Body Splash Romântico',
     brand: 'Sol de Janeiro',
-    price: 134.90,
     category: 'Perfumaria',
     image: 'https://picsum.photos/seed/product-body/600/700',
     badge: null,
     badgeColor: '',
   },
 ]
-
-function formatPrice(value: number) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
 
 // ─── ProductCard ─────────────────────────────────────────────────────────────
 function ProductCard({ product, index }: { product: typeof products[0]; index: number }) {
@@ -121,7 +110,7 @@ function ProductCard({ product, index }: { product: typeof products[0]; index: n
         )}
         <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/40 transition-all duration-300 flex items-end justify-center pb-5 opacity-0 group-hover:opacity-100">
           <a
-            href={`https://wa.me/5521934567890?text=Olá! Tenho interesse no produto: ${encodeURIComponent(product.name)}`}
+            href={whatsappHref(`Olá! Tenho interesse no produto: ${product.name}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-white text-zinc-900 text-xs font-semibold px-4 py-2.5 rounded-xl active:scale-[0.97] transition-transform duration-150 shadow-lg"
@@ -136,17 +125,6 @@ function ProductCard({ product, index }: { product: typeof products[0]; index: n
         <h3 className="text-zinc-900 text-sm font-medium tracking-tight leading-snug">
           {product.name}
         </h3>
-        <div className="flex items-center justify-between mt-1">
-          <span className="text-zinc-900 text-sm font-semibold tracking-tight">
-            {formatPrice(product.price)}
-          </span>
-          <button
-            className="w-7 h-7 rounded-lg bg-zinc-100 hover:bg-zinc-900 flex items-center justify-center transition-colors duration-200 group/btn"
-            aria-label="Ver produto"
-          >
-            <ShoppingBag size={14} className="text-zinc-500 group-hover/btn:text-white transition-colors" />
-          </button>
-        </div>
       </div>
     </motion.div>
   )
@@ -197,7 +175,7 @@ function ProductGrid({ active }: { active: string }) {
 function WhatsAppCatalogLink({ className }: { className?: string }) {
   return (
     <a
-      href="https://wa.me/5521934567890?text=Olá! Gostaria de ver o catálogo completo."
+      href={whatsappHref('Olá! Gostaria de ver o catálogo completo.')}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-200 text-zinc-700 text-sm font-medium hover:border-zinc-900 hover:text-zinc-900 transition-all duration-200 ${className ?? ''}`}
@@ -271,6 +249,7 @@ export function CatalogWithVideo() {
               src="/keune.mp4"
               autoPlay
               muted
+              loop
               playsInline
               className="absolute inset-0 w-full h-full object-cover"
             />
